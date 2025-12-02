@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز مدينة الأبطال - النظام المتكامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* أنماط CSS محسنة */
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #e53e3e;
+            --warning-color: #d69e2e;
+            --success-color: #38a169;
+            --info-color: #3182ce;
+            --light-color: #f7fafc;
+            --dark-color: #1a202c;
+            --gray-color: #718096;
+            --danger-color: #e53e3e;
+            --active-color: #38a169;
+            --inactive-color: #d69e2e;
+            --frozen-color: #718096;
+            --private-color: #805ad5;
+            --group-color: #3182ce;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Cairo', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* الهيدر مع الشعار */
+        header {
+            background: linear-gradient(90deg, var(--primary-color), #2c5282);
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border-bottom: 5px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,20 C65,20 77,32 77,47 C77,62 65,74 50,74 C35,74 23,62 23,47 C23,32 35,20 50,20 Z" fill="white"/><path d="M50,30 C60,30 68,38 68,48 C68,58 60,66 50,66 C40,66 32,58 32,48 C32,38 40,30 50,30 Z" fill="white"/></svg>');
+            background-size: 80px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-img-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .logo-img-container:hover .upload-overlay {
+            opacity: 1;
+        }
+        
+        .upload-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 50%;
+        }
+        
+        #logoPreview, #stampPreview {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: none;
+        }
+        
+        .logo-fallback {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ffd700, #ffec8b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+        
+        .developer {
+            font-size: 0.9rem;
+            color: #cbd5e0;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--secondary-color), #4299e1);
+            z-index: -1;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            border-radius: 50px;
+        }
+        
+        nav ul li a:hover::before, nav ul li a.active::before {
+            transform: translateX(0);
+        }
+        
+        nav ul li a.active {
+            box-shadow: 0 4px 15px rgba(66, 153, 225, 0.4);
+        }
+        
+        /* المحتوى الرئيسي */
+        .main-content {
+            display: flex;
+            margin-top: 30px;
+            gap: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sidebar {
+            flex: 1;
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--secondary-color);
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+        
+        .content {
+            flex: 3;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary-color);
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        h1::after, h2::after, h3::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, var(--secondary-color), transparent);
+        }
+        
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+        }
+        
+        /* تنبيهات */
+        .alert-notification {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: none;
+            color: #856404;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.5s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .alert-notification.warning {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+        
+        .alert-notification.success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+        
+        /* الجداول */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        table th, table td {
+            padding: 16px 20px;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        table th {
+            background: linear-gradient(135deg, var(--primary-color), #2c5282);
+            color: white;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        table th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+        
+        table tr {
+            transition: all 0.2s ease;
+        }
+        
+        table tr:hover {
+            background-color: #f8fafc;
+            transform: translateX(-5px);
+        }
+        
+        /* البحث */
+        .search-box {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            background: #f8fafc;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.15);
+            background: white;
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+        
+        /* بطاقات الإحصاءات */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--secondary-color);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h3 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            border: none;
+        }
+        
+        .stat-card h3::after {
+            display: none;
+        }
+        
+        .stat-card p {
+            color: #718096;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        /* النماذج */
+        .form-group {
+            margin-bottom: 22px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(66, 153, 225, 0.15);
+            background: white;
+        }
+        
+        /* الأزرار */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--secondary-color), #4299e1);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(66, 153, 225, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2c5282, var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .btn:hover::before {
+            opacity: 1;
+        }
+        
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(66, 153, 225, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger-color), #fc8181);
+            box-shadow: 0 6px 12px rgba(229, 62, 62, 0.25);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color), #68d391);
+            box-shadow: 0 6px 12px rgba(56, 161, 105, 0.25);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-color), #f6ad55);
+            box-shadow: 0 6px 12px rgba(214, 158, 46, 0.25);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, var(--info-color), #63b3ed);
+            box-shadow: 0 6px 12px rgba(49, 130, 206, 0.25);
+        }
+        
+        .btn-purple {
+            background: linear-gradient(135deg, #805ad5, #9f7aea);
+            box-shadow: 0 6px 12px rgba(128, 90, 213, 0.25);
+        }
+        
+        /* الفوتر */
+        footer {
+            background: linear-gradient(90deg, var(--primary-color), #2c5282);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="white" opacity="0.05"/></svg>');
+            background-size: 150px;
+        }
+        
+        /* الربح/الخسارة */
+        .profit-loss {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            animation: pulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        .profit {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border-right: 6px solid #38a169;
+        }
+        
+        .loss {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border-right: 6px solid #e53e3e;
+        }
+        
+        /* الأقسام */
+        .expense-category {
+            margin-top: 25px;
+            padding: 25px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+        
+        /* علامات الحالة */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .status-active {
+            background: linear-gradient(135deg, rgba(56, 161, 105, 0.2), rgba(104, 211, 145, 0.2));
+            color: var(--success-color);
+            border: 1px solid rgba(56, 161, 105, 0.3);
+        }
+        
+        .status-inactive {
+            background: linear-gradient(135deg, rgba(214, 158, 46, 0.2), rgba(246, 173, 85, 0.2));
+            color: var(--warning-color);
+            border: 1px solid rgba(214, 158, 46, 0.3);
+        }
+        
+        .status-frozen {
+            background: linear-gradient(135deg, rgba(113, 128, 150, 0.2), rgba(160, 174, 192, 0.2));
+            color: var(--gray-color);
+            border: 1px solid rgba(113, 128, 150, 0.3);
+        }
+        
+        .payment-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .payment-pending {
+            background: linear-gradient(135deg, rgba(229, 62, 62, 0.2), rgba(252, 129, 129, 0.2));
+            color: var(--danger-color);
+            border: 1px solid rgba(229, 62, 62, 0.3);
+        }
+        
+        .payment-paid {
+            background: linear-gradient(135deg, rgba(56, 161, 105, 0.2), rgba(104, 211, 145, 0.2));
+            color: var(--success-color);
+            border: 1px solid rgba(56, 161, 105, 0.3);
+        }
+        
+        .membership-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .membership-private {
+            background: linear-gradient(135deg, rgba(128, 90, 213, 0.2), rgba(159, 122, 234, 0.2));
+            color: var(--private-color);
+            border: 1px solid rgba(128, 90, 213, 0.3);
+        }
+        
+        .membership-group {
+            background: linear-gradient(135deg, rgba(49, 130, 206, 0.2), rgba(99, 179, 237, 0.2));
+            color: var(--group-color);
+            border: 1px solid rgba(49, 130, 206, 0.3);
+        }
+        
+        .membership-expired {
+            position: relative;
+        }
+        
+        .membership-expired::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--danger-color);
+        }
+        
+        .membership-expiring::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--warning-color);
+        }
+        
+        /* أزرار الإجراءات */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .action-buttons .btn {
+            padding: 10px 16px;
+            font-size: 0.9rem;
+        }
+        
+        /* أيام الحضور */
+        .days-checkbox {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .day-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .day-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        /* النماذج المنبثقة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 850px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #a0aec0;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+        
+        /* الطباعة */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            .print-only {
+                display: block !important;
+            }
+            
+            .content, .sidebar {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+            
+            table {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .btn {
+                display: none;
+            }
+            
+            body {
+                background: white !important;
+                font-size: 12pt;
+            }
+        }
+        
+        .print-only {
+            display: none;
+        }
+        
+        /* التبويبات */
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 14px 25px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary-color);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* صفحة إعدادات الشعار والختم */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .setting-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .setting-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border: none;
+        }
+        
+        .setting-card h3::after {
+            display: none;
+        }
+        
+        /* رفع الصور */
+        .upload-area {
+            border: 2px dashed #cbd5e0;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            background: #f8fafc;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--secondary-color);
+            background: #edf2f7;
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: #a0aec0;
+            margin-bottom: 15px;
+        }
+        
+        .preview-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .preview-container img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid #e2e8f0;
+        }
+        
+        /* تصميم مستجيب */
+        @media (max-width: 1200px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: static;
+                max-height: none;
+            }
+            
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                text-align: right;
+                border-bottom: 1px solid #e2e8f0;
+            }
+        }
+        
+        /* تحسينات إضافية */
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            z-index: 3000;
+            animation: slideInLeft 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, var(--success-color), #68d391);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, var(--danger-color), #fc8181);
+        }
+        
+        .notification.info {
+            background: linear-gradient(135deg, var(--info-color), #63b3ed);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-bg"></div>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-img-container" id="logoUploadBtn">
+                        <div class="upload-overlay">تغيير الشعار</div>
+                        <img id="logoPreview" alt="شعار المركز">
+                        <div class="logo-fallback">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo">مركز مدينة الأبطال</div>
+                        <div class="developer">تم التطوير بواسطة فادي الشملتي 2025</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" data-tab="members">
+                            <i class="fas fa-users"></i>
+                            بيانات الأعضاء
+                        </a></li>
+                        <li><a href="#" data-tab="finance">
+                            <i class="fas fa-chart-line"></i>
+                            الإيرادات والمصروفات
+                        </a></li>
+                        <li><a href="#" data-tab="subscriptions">
+                            <i class="fas fa-calendar-check"></i>
+                            الاشتراكات
+                        </a></li>
+                        <li><a href="#" data-tab="settings">
+                            <i class="fas fa-cog"></i>
+                            الإعدادات
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- تنبيهات انتهاء الاشتراكات -->
+        <div id="subscriptionAlerts" class="alert-notification warning no-print">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div id="alertsContent">جاري تحميل التنبيهات...</div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <h2><i class="fas fa-search"></i> بحث سريع</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث باسم العضو أو الرقم...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3 id="totalMembers">0</h3>
+                        <p>إجمالي الأعضاء</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalIncome">0</h3>
+                        <p>إجمالي الإيرادات</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalExpenses">0</h3>
+                        <p>إجمالي المصروفات</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pendingPayments">0</h3>
+                        <p>المستحقات المتأخرة</p>
+                    </div>
+                </div>
+                
+                <div id="profitLoss" class="profit-loss">
+                    <!-- سيتم عرض الربح/الخسارة هنا -->
+                </div>
+                
+                <div class="tabs no-print">
+                    <button class="tab-btn active" data-tab="status-stats">حالات الأعضاء</button>
+                    <button class="tab-btn" data-tab="belt-stats">إحصائيات الحزام</button>
+                </div>
+                
+                <div class="tab-content active" id="status-stats">
+                    <h3>توزيع حالات الأعضاء</h3>
+                    <div id="memberStatusStats">
+                        <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="belt-stats">
+                    <h3>توزيع درجات الحزام</h3>
+                    <div id="beltLevelStats">
+                        <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- تبويب بيانات الأعضاء -->
+                <div id="members" class="tab-content active">
+                    <h2><i class="fas fa-users"></i> بيانات الأعضاء</h2>
+                    
+                    <div class="search-box">
+                        <input type="text" id="memberSearch" placeholder="ابحث باسم العضو أو الرقم أو حالة العضوية...">
+                    </div>
+                    
+                    <div class="action-buttons no-print">
+                        <button class="btn btn-success" onclick="showAddMemberForm()">
+                            <i class="fas fa-user-plus"></i>
+                            <span>إضافة عضو جديد</span>
+                        </button>
+                        <button class="btn btn-info" onclick="printAllMembers()">
+                            <i class="fas fa-print"></i>
+                            <span>طباعة جميع الأعضاء</span>
+                        </button>
+                        <button class="btn btn-purple" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel"></i>
+                            <span>تصدير لإكسل</span>
+                        </button>
+                    </div>
+                    
+                    <table id="membersTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الاسم</th>
+                                <th>نوع العضوية</th>
+                                <th>تاريخ الاشتراك</th>
+                                <th>نهاية الاشتراك</th>
+                                <th>حالة الاشتراك</th>
+                                <th>المبلغ المدفوع</th>
+                                <th>حالة الدفع</th>
+                                <th>أيام الحضور</th>
+                                <th>درجة الحزام</th>
+                                <th>فاعلية الطالب</th>
+                                <th class="no-print">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersList">
+                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- تبويب الإيرادات والمصروفات -->
+                <div id="finance" class="tab-content">
+                    <h2><i class="fas fa-chart-line"></i> الإيرادات والمصروفات</h2>
+                    
+                    <div class="expense-category">
+                        <h3><i class="fas fa-plus-circle"></i> إضافة مصروف جديد</h3>
+                        <form id="addExpenseForm">
+                            <div class="form-group">
+                                <label for="expenseAmount">المبلغ (دينار أردني)</label>
+                                <input type="number" id="expenseAmount" required min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseDate">التاريخ</label>
+                                <input type="date" id="expenseDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseCategory">نوع المصروف</label>
+                                <select id="expenseCategory" required>
+                                    <option value="rent">إيجار</option>
+                                    <option value="bills">فواتير (كهرباء، ماء، إنترنت)</option>
+                                    <option value="equipment">معدات وصيانة</option>
+                                    <option value="salaries">رواتب</option>
+                                    <option value="marketing">تسويق وإعلان</option>
+                                    <option value="other">أمور أخرى</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseDescription">الوصف</label>
+                                <input type="text" id="expenseDescription" required>
+                            </div>
+                            <button type="submit" class="btn">
+                                <i class="fas fa-save"></i>
+                                <span>إضافة المصروف</span>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <h3><i class="fas fa-chart-pie"></i> إجمالي المصروفات حسب النوع</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نوع المصروف</th>
+                                <th>المبلغ الإجمالي</th>
+                                <th>النسبة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesSummary">
+                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <h3><i class="fas fa-history"></i> سجل المصروفات</h3>
+                    <div class="action-buttons no-print">
+                        <button class="btn btn-info" onclick="printExpenses()">
+                            <i class="fas fa-print"></i>
+                            <span>طباعة السجل</span>
+                        </button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المبلغ</th>
+                                <th>التاريخ</th>
+                                <th>نوع المصروف</th>
+                                <th>الوصف</th>
+                                <th class="no-print">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expensesList">
+                            <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- تبويب الاشتراكات -->
+                <div id="subscriptions" class="tab-content">
+                    <h2><i class="fas fa-calendar-check"></i> إدارة الاشتراكات</h2>
+                    
+                    <div class="tabs no-print">
+                        <button class="tab-btn active" data-subtab="pending">الاشتراكات المتأخرة</button>
+                        <button class="tab-btn" data-subtab="expiring">اشتراكات تنتهي قريباً</button>
+                        <button class="tab-btn" data-subtab="all">جميع الاشتراكات</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="pending">
+                        <h3>الاشتراكات المتأخرة الدفع</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>اسم العضو</th>
+                                    <th>تاريخ الاستحقاق</th>
+                                    <th>المبلغ المستحق</th>
+                                    <th>أيام التأخير</th>
+                                    <th>حالة العضوية</th>
+                                    <th class="no-print">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendingSubscriptionsList">
+                                <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="expiring">
+                        <h3>الاشتراكات التي تنتهي خلال 7 أيام</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>اسم العضو</th>
+                                    <th>تاريخ الانتهاء</th>
+                                    <th>أيام متبقية</th>
+                                    <th>حالة العضوية</th>
+                                    <th class="no-print">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expiringSubscriptionsList">
+                                <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="all">
+                        <h3>جميع الاشتراكات</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>اسم العضو</th>
+                                    <th>تاريخ البدء</th>
+                                    <th>تاريخ الانتهاء</th>
+                                    <th>المبلغ الشهري</th>
+                                    <th>حالة الدفع</th>
+                                    <th>حالة العضوية</th>
+                                    <th class="no-print">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allSubscriptionsList">
+                                <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- تبويب الإعدادات -->
+                <div id="settings" class="tab-content">
+                    <h2><i class="fas fa-cog"></i> إعدادات النظام</h2>
+                    
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3><i class="fas fa-image"></i> شعار المركز</h3>
+                            <p>قم برفع شعار المركز ليظهر في الهيدر</p>
+                            <div class="upload-area" id="logoUploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>اسحب وأفلت صورة الشعار هنا أو انقر للاختيار</p>
+                                <p class="small-text">الحجم المقترح: 200x200 بكسل</p>
+                            </div>
+                            <div class="preview-container">
+                                <img id="logoPreview2" alt="معاينة الشعار">
+                            </div>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h3><i class="fas fa-stamp"></i> ختم المركز</h3>
+                            <p>ختم المركز يظهر عند طباعة المستندات</p>
+                            <div class="upload-area" id="stampUploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>اسحب وأفلت صورة الختم هنا أو انقر للاختيار</p>
+                                <p class="small-text">الحجم المقترح: 150x150 بكسل</p>
+                            </div>
+                            <div class="preview-container">
+                                <img id="stampPreview2" alt="معاينة الختم">
+                            </div>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h3><i class="fas fa-calculator"></i> الأسعار الافتراضية</h3>
+                            <form id="priceSettingsForm">
+                                <div class="form-group">
+                                    <label for="defaultPrivatePrice">سعر العضوية الخاصة (شهري)</label>
+                                    <input type="number" id="defaultPrivatePrice" step="5" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="defaultGroupPrice">سعر العضوية الجماعية (شهري)</label>
+                                    <input type="number" id="defaultGroupPrice" step="5" min="0">
+                                </div>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i>
+                                    <span>حفظ الأسعار</span>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h3><i class="fas fa-database"></i> نسخ احتياطي</h3>
+                            <p>احفظ نسخة من بيانات النظام</p>
+                            <div class="action-buttons">
+                                <button class="btn btn-info" onclick="backupData()">
+                                    <i class="fas fa-download"></i>
+                                    <span>تنزيل نسخة احتياطية</span>
+                                </button>
+                                <button class="btn btn-warning" onclick="document.getElementById('restoreFile').click()">
+                                    <i class="fas fa-upload"></i>
+                                    <span>استعادة نسخة</span>
+                                </button>
+                            </div>
+                            <input type="file" id="restoreFile" accept=".json" style="display: none;" onchange="restoreData(this)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة/تعديل عضو -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle"><i class="fas fa-user-plus"></i> إضافة عضو جديد</h3>
+                <button class="close-modal" onclick="closeModal('memberModal')">&times;</button>
+            </div>
+            <form id="memberForm">
+                <input type="hidden" id="editMemberId">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label for="memberName">اسم العضو *</label>
+                        <input type="text" id="memberName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberPhone">رقم الهاتف</label>
+                        <input type="tel" id="memberPhone">
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label for="memberJoinDate">تاريخ الاشتراك *</label>
+                        <input type="date" id="memberJoinDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberSubscriptionMonths">مدة الاشتراك (أشهر) *</label>
+                        <select id="memberSubscriptionMonths" required>
+                            <option value="1">شهر واحد</option>
+                            <option value="3">3 أشهر</option>
+                            <option value="6">6 أشهر</option>
+                            <option value="12">سنة كاملة</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label for="memberType">نوع العضوية *</label>
+                        <select id="memberType" required>
+                            <option value="private">خاص</option>
+                            <option value="group">جماعي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberMonthlyFee">القسط الشهري (دينار أردني) *</label>
+                        <input type="number" id="memberMonthlyFee" required min="0" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>أيام الحضور *</label>
+                    <div class="days-checkbox">
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="modalDay1" value="السبت">
+                            <label for="modalDay1">السبت</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="modalDay2" value="الأحد">
+                            <label for="modalDay2">الأحد</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="modalDay3" value="الاثنين">
+                            <label for="modalDay3">الاثنين</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="modalDay4" value="الثلاثاء">
+                            <label for="modalDay4">الثلاثاء</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="modalDay5" value="الأربعاء">
+                            <label for="modalDay5">الأربعاء</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="modalDay6" value="الخميس">
+                            <label for="modalDay6">الخميس</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="modalDay7" value="الجمعة">
+                            <label for="modalDay7">الجمعة</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label for="memberBelt">درجة الحزام *</label>
+                        <select id="memberBelt" required>
+                            <option value="أبيض">أبيض</option>
+                            <option value="أصفر">أصفر</option>
+                            <option value="أخضر">أخضر</option>
+                            <option value="أزرق">أزرق</option>
+                            <option value="بنفسجي">بنفسجي</option>
+                            <option value="بني">بني</option>
+                            <option value="أسود">أسود</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberStatus">فاعلية الطالب *</label>
+                        <select id="memberStatus" required>
+                            <option value="active">منتسب فعال</option>
+                            <option value="inactive">منتسب غير فعال</option>
+                            <option value="frozen">مجمد</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="memberNotes">ملاحظات</label>
+                    <textarea id="memberNotes" rows="4" placeholder="ملاحظات إضافية عن العضو..."></textarea>
+                </div>
+                
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i>
+                        <span id="saveButtonText">حفظ البيانات</span>
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal('memberModal')">
+                        <i class="fas fa-times"></i>
+                        <span>إلغاء</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نموذج دفع اشتراك -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-money-bill-wave"></i> تسديد دفعة</h3>
+                <button class="close-modal" onclick="closeModal('paymentModal')">&times;</button>
+            </div>
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="paymentMemberName">اسم العضو</label>
+                    <input type="text" id="paymentMemberName" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="paymentDueAmount">المبلغ المستحق (دينار أردني)</label>
+                    <input type="number" id="paymentDueAmount" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="paymentAmount">المبلغ المدفوع *</label>
+                    <input type="number" id="paymentAmount" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="paymentDate">تاريخ الدفع *</label>
+                    <input type="date" id="paymentDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">طريقة الدفع *</label>
+                    <select id="paymentMethod" required>
+                        <option value="cash">نقداً</option>
+                        <option value="bank">تحويل بنكي</option>
+                        <option value="card">بطاقة ائتمان</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="paymentNotes">ملاحظات</label>
+                    <textarea id="paymentNotes" rows="2" placeholder="ملاحظات حول الدفعة..."></textarea>
+                </div>
+                <input type="hidden" id="paymentMemberId">
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check-circle"></i>
+                        <span>تأكيد التسديد</span>
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="closeModal('paymentModal')">
+                        <i class="fas fa-times"></i>
+                        <span>إلغاء</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نموذج طباعة بيانات العضو -->
+    <div id="printMemberModal" class="modal">
+        <div class="modal-content" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-print"></i> طباعة بيانات العضو</h3>
+                <button class="close-modal" onclick="closeModal('printMemberModal')">&times;</button>
+            </div>
+            <div id="printMemberContent">
+                <!-- سيتم ملء البيانات بواسطة JavaScript -->
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-info" onclick="window.print()">
+                    <i class="fas fa-print"></i>
+                    <span>طباعة</span>
+                </button>
+                <button class="btn btn-danger" onclick="closeModal('printMemberModal')">
+                    <i class="fas fa-times"></i>
+                    <span>إغلاق</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2025 مركز مدينة الأبطال - تم التطوير بواسطة فادي الشملتي</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">الإصدار 2.0 - نظام الإدارة المتكامل</p>
+        </div>
+    </footer>
+
+    <!-- مدخلات رفع الملفات المخفية -->
+    <input type="file" id="logoFileInput" accept="image/*" style="display: none;">
+    <input type="file" id="stampFileInput" accept="image/*" style="display: none;">
+
+    <script>
+        // نظام إدارة البيانات المتكامل
+        const DataManager = {
+            // المفاتيح المستخدمة في localStorage
+            keys: {
+                MEMBERS: 'heroes_academy_members_v3',
+                EXPENSES: 'heroes_academy_expenses_v3',
+                SETTINGS: 'heroes_academy_settings_v3',
+                LOGO: 'heroes_academy_logo',
+                STAMP: 'heroes_academy_stamp'
+            },
+            
+            // حفظ بيانات الأعضاء
+            saveMembers: function(members) {
+                try {
+                    localStorage.setItem(this.keys.MEMBERS, JSON.stringify(members));
+                    return true;
+                } catch (error) {
+                    console.error('خطأ في حفظ بيانات الأعضاء:', error);
+                    this.showNotification('خطأ في حفظ البيانات', 'error');
+                    return false;
+                }
+            },
+            
+            // جلب بيانات الأعضاء
+            getMembers: function() {
+                try {
+                    const membersData = localStorage.getItem(this.keys.MEMBERS);
+                    if (membersData) {
+                        return JSON.parse(membersData);
+                    } else {
+                        // بيانات أولية للاختبار
+                        const initialMembers = [
+                            {
+                                id: 1,
+                                name: "أحمد محمد",
+                                phone: "0791234567",
+                                joinDate: "2025-01-15",
+                                subscriptionMonths: 6,
+                                memberType: "private",
+                                monthlyFee: 50,
+                                days: ["السبت", "الاثنين", "الأربعاء"],
+                                beltLevel: "أبيض",
+                                status: "active",
+                                payments: [
+                                    {date: "2025-01-15", amount: 50, method: "cash", notes: "الدفعة الأولى"},
+                                    {date: "2025-02-15", amount: 50, method: "cash", notes: ""}
+                                ],
+                                notes: "لاعب مبتدئ - عضوية خاصة",
+                                lastExamDate: "2025-03-01"
+                            },
+                            {
+                                id: 2,
+                                name: "سارة خالد",
+                                phone: "0789876543",
+                                joinDate: "2025-02-01",
+                                subscriptionMonths: 3,
+                                memberType: "group",
+                                monthlyFee: 35,
+                                days: ["الأحد", "الثلاثاء", "الخميس"],
+                                beltLevel: "أصفر",
+                                status: "active",
+                                payments: [
+                                    {date: "2025-02-01", amount: 35, method: "bank", notes: ""}
+                                ],
+                                notes: "عضوية جماعية - مجموعة النساء",
+                                lastExamDate: "2025-03-15"
+                            },
+                            {
+                                id: 3,
+                                name: "محمد حسن",
+                                phone: "0774567890",
+                                joinDate: "2024-12-01",
+                                subscriptionMonths: 12,
+                                memberType: "private",
+                                monthlyFee: 45,
+                                days: ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء"],
+                                beltLevel: "بني",
+                                status: "frozen",
+                                payments: [
+                                    {date: "2024-12-01", amount: 45, method: "cash", notes: ""},
+                                    {date: "2025-01-01", amount: 45, method: "cash", notes: ""},
+                                    {date: "2025-02-01", amount: 45, method: "cash", notes: ""}
+                                ],
+                                notes: "مجمد مؤقتاً بسبب إصابة - توقيف لمدة شهر",
+                                lastExamDate: "2025-01-20"
+                            }
+                        ];
+                        this.saveMembers(initialMembers);
+                        return initialMembers;
+                    }
+                } catch (error) {
+                    console.error('خطأ في جلب بيانات الأعضاء:', error);
+                    this.showNotification('خطأ في تحميل البيانات', 'error');
+                    return [];
+                }
+            },
+            
+            // حفظ بيانات المصروفات
+            saveExpenses: function(expenses) {
+                try {
+                    localStorage.setItem(this.keys.EXPENSES, JSON.stringify(expenses));
+                    return true;
+                } catch (error) {
+                    console.error('خطأ في حفظ بيانات المصروفات:', error);
+                    this.showNotification('خطأ في حفظ المصروفات', 'error');
+                    return false;
+                }
+            },
+            
+            // جلب بيانات المصروفات
+            getExpenses: function() {
+                try {
+                    const expensesData = localStorage.getItem(this.keys.EXPENSES);
+                    if (expensesData) {
+                        return JSON.parse(expensesData);
+                    } else {
+                        // بيانات أولية للاختبار
+                        const initialExpenses = [
+                            {id: 1, amount: 300, date: "2025-01-01", category: "rent", description: "إيجار المركز"},
+                            {id: 2, amount: 150, date: "2025-01-05", category: "bills", description: "فاتورة الكهرباء"},
+                            {id: 3, amount: 80, date: "2025-01-10", category: "equipment", description: "شراء أكياس ملاكمة"}
+                        ];
+                        this.saveExpenses(initialExpenses);
+                        return initialExpenses;
+                    }
+                } catch (error) {
+                    console.error('خطأ في جلب بيانات المصروفات:', error);
+                    this.showNotification('خطأ في تحميل المصروفات', 'error');
+                    return [];
+                }
+            },
+            
+            // حفظ الإعدادات
+            saveSettings: function(settings) {
+                try {
+                    localStorage.setItem(this.keys.SETTINGS, JSON.stringify(settings));
+                    return true;
+                } catch (error) {
+                    console.error('خطأ في حفظ الإعدادات:', error);
+                    return false;
+                }
+            },
+            
+            // جلب الإعدادات
+            getSettings: function() {
+                try {
+                    const settingsData = localStorage.getItem(this.keys.SETTINGS);
+                    if (settingsData) {
+                        return JSON.parse(settingsData);
+                    } else {
+                        // إعدادات افتراضية
+                        const defaultSettings = {
+                            defaultPrivatePrice: 50,
+                            defaultGroupPrice: 35,
+                            academyName: "مركز مدينة الأبطال",
+                            academyPhone: "0790000000",
+                            academyAddress: "عمان - الأردن"
+                        };
+                        this.saveSettings(defaultSettings);
+                        return defaultSettings;
+                    }
+                } catch (error) {
+                    console.error('خطأ في جلب الإعدادات:', error);
+                    return {};
+                }
+            },
+            
+            // حفظ الشعار
+            saveLogo: function(logoData) {
+                try {
+                    localStorage.setItem(this.keys.LOGO, logoData);
+                    return true;
+                } catch (error) {
+                    console.error('خطأ في حفظ الشعار:', error);
+                    return false;
+                }
+            },
+            
+            // جلب الشعار
+            getLogo: function() {
+                try {
+                    return localStorage.getItem(this.keys.LOGO);
+                } catch (error) {
+                    console.error('خطأ في جلب الشعار:', error);
+                    return null;
+                }
+            },
+            
+            // حفظ الختم
+            saveStamp: function(stampData) {
+                try {
+                    localStorage.setItem(this.keys.STAMP, stampData);
+                    return true;
+                } catch (error) {
+                    console.error('خطأ في حفظ الختم:', error);
+                    return false;
+                }
+            },
+            
+            // جلب الختم
+            getStamp: function() {
+                try {
+                    return localStorage.getItem(this.keys.STAMP);
+                } catch (error) {
+                    console.error('خطأ في جلب الختم:', error);
+                    return null;
+                }
+            },
+            
+            // إنشاء معرف فريد
+            generateId: function(dataArray) {
+                return dataArray.length > 0 ? Math.max(...dataArray.map(item => item.id)) + 1 : 1;
+            },
+            
+            // إظهار إشعار
+            showNotification: function(message, type = 'info') {
+                // إزالة أي إشعارات سابقة
+                const existingNotification = document.querySelector('.notification');
+                if (existingNotification) {
+                    existingNotification.remove();
+                }
+                
+                // إنشاء إشعار جديد
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    ${message}
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // إزالة الإشعار بعد 5 ثوانٍ
+                setTimeout(() => {
+                    notification.style.animation = 'slideInLeft 0.5s ease reverse';
+                    setTimeout(() => notification.remove(), 500);
+                }, 5000);
+            },
+            
+            // نسخ احتياطي للبيانات
+            backupData: function() {
+                try {
+                    const backup = {
+                        members: this.getMembers(),
+                        expenses: this.getExpenses(),
+                        settings: this.getSettings(),
+                        timestamp: new Date().toISOString(),
+                        version: '3.0'
+                    };
+                    
+                    const dataStr = JSON.stringify(backup, null, 2);
+                    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                    
+                    const exportFileDefaultName = `heroes_academy_backup_${new Date().toISOString().split('T')[0]}.json`;
+                    
+                    const linkElement = document.createElement('a');
+                    linkElement.setAttribute('href', dataUri);
+                    linkElement.setAttribute('download', exportFileDefaultName);
+                    linkElement.click();
+                    
+                    this.showNotification('تم إنشاء نسخة احتياطية بنجاح', 'success');
+                    return true;
+                } catch (error) {
+                    console.error('خطأ في إنشاء النسخة الاحتياطية:', error);
+                    this.showNotification('خطأ في إنشاء النسخة الاحتياطية', 'error');
+                    return false;
+                }
+            },
+            
+            // استعادة البيانات من نسخة احتياطية
+            restoreData: function(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    
+                    reader.onload = (event) => {
+                        try {
+                            const backup = JSON.parse(event.target.result);
+                            
+                            // التحقق من نسخة الملف
+                            if (!backup.version || backup.version !== '3.0') {
+                                this.showNotification('نسخة الملف غير مدعومة', 'error');
+                                reject('Unsupported version');
+                                return;
+                            }
+                            
+                            // حفظ البيانات
+                            if (backup.members) {
+                                localStorage.setItem(this.keys.MEMBERS, JSON.stringify(backup.members));
+                            }
+                            
+                            if (backup.expenses) {
+                                localStorage.setItem(this.keys.EXPENSES, JSON.stringify(backup.expenses));
+                            }
+                            
+                            if (backup.settings) {
+                                localStorage.setItem(this.keys.SETTINGS, JSON.stringify(backup.settings));
+                            }
+                            
+                            this.showNotification('تم استعادة البيانات بنجاح', 'success');
+                            resolve(true);
+                            
+                            // إعادة تحميل الصفحة
+                            setTimeout(() => location.reload(), 1500);
+                            
+                        } catch (error) {
+                            console.error('خطأ في تحليل ملف النسخة الاحتياطية:', error);
+                            this.showNotification('ملف النسخة الاحتياطية تالف', 'error');
+                            reject(error);
+                        }
+                    };
+                    
+                    reader.onerror = () => {
+                        this.showNotification('خطأ في قراءة الملف', 'error');
+                        reject('File read error');
+                    };
+                    
+                    reader.readAsText(file);
+                });
+            }
+        };
+
+        // بيانات التطبيق
+        let members = DataManager.getMembers();
+        let expenses = DataManager.getExpenses();
+        let settings = DataManager.getSettings();
+
+        // دالة لتحميل الأعضاء في الجدول
+        function loadMembers() {
+            const membersList = document.getElementById('membersList');
+            membersList.innerHTML = '';
+            
+            let activeCount = 0;
+            let inactiveCount = 0;
+            let frozenCount = 0;
+            let totalPending = 0;
+            
+            members.forEach((member, index) => {
+                // حساب تاريخ انتهاء الاشتراك
+                const joinDate = new Date(member.joinDate);
+                const endDate = new Date(joinDate);
+                endDate.setMonth(endDate.getMonth() + member.subscriptionMonths);
+                const endDateStr = endDate.toISOString().split('T')[0];
+                
+                // حساب إجمالي المدفوعات
+                const totalPaid = member.payments ? member.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
+                
+                // حساب المبلغ المستحق (الاشتراك الشهري مضروب في عدد الأشهر)
+                const totalDue = member.monthlyFee * member.subscriptionMonths;
+                
+                // حساب المبلغ المتبقي
+                const remainingAmount = totalDue - totalPaid;
+                
+                // حساب حالة الدفع
+                const paymentStatus = remainingAmount <= 0 ? "paid" : "pending";
+                
+                // حساب حالة الاشتراك
+                const today = new Date();
+                const daysUntilExpiry = Math.ceil((endDate - today) / (1000 * 60 * 60 * 24));
+                let subscriptionStatus = "active";
+                let rowClass = "";
+                
+                if (daysUntilExpiry < 0) {
+                    subscriptionStatus = "expired";
+                    rowClass = "membership-expired";
+                    totalPending += remainingAmount;
+                } else if (daysUntilExpiry <= 7) {
+                    subscriptionStatus = "expiring";
+                    rowClass = "membership-expiring";
+                }
+                
+                // تحديث إحصائيات الحالة
+                if (member.status === "active") activeCount++;
+                else if (member.status === "inactive") inactiveCount++;
+                else if (member.status === "frozen") frozenCount++;
+                
+                const row = document.createElement('tr');
+                if (rowClass) row.className = rowClass;
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${member.name}</strong></td>
+                    <td>
+                        ${member.memberType === "private" ? 
+                          '<span class="membership-type membership-private"><i class="fas fa-user"></i> خاص</span>' : 
+                          '<span class="membership-type membership-group"><i class="fas fa-users"></i> جماعي</span>'}
+                    </td>
+                    <td>${member.joinDate}</td>
+                    <td>${endDateStr}</td>
+                    <td>
+                        ${subscriptionStatus === "expired" ? 
+                          '<span class="status-badge status-inactive"><i class="fas fa-times-circle"></i> منتهي</span>' : 
+                          subscriptionStatus === "expiring" ?
+                          `<span class="status-badge status-inactive"><i class="fas fa-clock"></i> ${daysUntilExpiry} يوم</span>` :
+                          '<span class="status-badge status-active"><i class="fas fa-check-circle"></i> نشط</span>'}
+                    </td>
+                    <td><strong>${totalPaid.toFixed(2)} د.أ</strong></td>
+                    <td>
+                        ${paymentStatus === "paid" ? 
+                          '<span class="payment-status payment-paid"><i class="fas fa-check"></i> مسدد</span>' : 
+                          `<span class="payment-status payment-pending"><i class="fas fa-exclamation-triangle"></i> ${remainingAmount.toFixed(2)} د.أ</span>`}
+                    </td>
+                    <td>${member.days ? member.days.join('، ') : ''}</td>
+                    <td><span class="belt-badge">${member.beltLevel}</span></td>
+                    <td>
+                        ${member.status === "active" ? 
+                          '<span class="status-badge status-active"><i class="fas fa-running"></i> فعال</span>' : 
+                          member.status === "inactive" ? 
+                          '<span class="status-badge status-inactive"><i class="fas fa-user-slash"></i> غير فعال</span>' : 
+                          '<span class="status-badge status-frozen"><i class="fas fa-snowflake"></i> مجمد</span>'}
+                    </td>
+                    <td class="no-print">
+                        <div class="action-buttons">
+                            <button class="btn btn-info" onclick="editMember(${member.id})" title="تعديل">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-info" onclick="printMember(${member.id})" title="طباعة">
+                                <i class="fas fa-print"></i>
+                            </button>
+                            <button class="btn btn-warning" onclick="showPaymentModal(${member.id})" title="تسديد">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteMember(${member.id})" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                membersList.appendChild(row);
+            });
+            
+            // تحديث الإحصائيات
+            updateStatistics(activeCount, inactiveCount, frozenCount, totalPending);
+        }
+
+        // دالة لتحديث الإحصائيات
+        function updateStatistics(activeCount, inactiveCount, frozenCount, totalPending) {
+            // إجمالي الأعضاء
+            document.getElementById('totalMembers').textContent = members.length;
+            
+            // إجمالي الإيرادات
+            const totalIncome = members.reduce((sum, member) => {
+                return sum + (member.payments ? member.payments.reduce((paymentSum, payment) => paymentSum + payment.amount, 0) : 0);
+            }, 0);
+            document.getElementById('totalIncome').textContent = totalIncome.toFixed(2);
+            
+            // إجمالي المصروفات
+            const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+            document.getElementById('totalExpenses').textContent = totalExpenses.toFixed(2);
+            
+            // إجمالي المستحقات المتأخرة
+            document.getElementById('pendingPayments').textContent = totalPending.toFixed(2);
+            
+            // حساب الربح/الخسارة
+            const profitLoss = totalIncome - totalExpenses;
+            const profitLossElement = document.getElementById('profitLoss');
+            
+            if (profitLoss > 0) {
+                profitLossElement.innerHTML = `<i class="fas fa-arrow-up"></i> الربح: ${profitLoss.toFixed(2)} د.أ`;
+                profitLossElement.className = 'profit-loss profit';
+            } else if (profitLoss < 0) {
+                profitLossElement.innerHTML = `<i class="fas fa-arrow-down"></i> الخسارة: ${Math.abs(profitLoss).toFixed(2)} د.أ`;
+                profitLossElement.className = 'profit-loss loss';
+            } else {
+                profitLossElement.innerHTML = `<i class="fas fa-equals"></i> لا يوجد ربح أو خسارة`;
+                profitLossElement.className = 'profit-loss';
+            }
+            
+            // تحديث إحصائيات حالات الأعضاء
+            const memberStatusStats = document.getElementById('memberStatusStats');
+            memberStatusStats.innerHTML = `
+                <div style="margin-bottom: 10px;">
+                    <span class="status-badge status-active"><i class="fas fa-running"></i> منتسب فعال: ${activeCount}</span>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <span class="status-badge status-inactive"><i class="fas fa-user-slash"></i> منتسب غير فعال: ${inactiveCount}</span>
+                </div>
+                <div>
+                    <span class="status-badge status-frozen"><i class="fas fa-snowflake"></i> مجمد: ${frozenCount}</span>
+                </div>
+            `;
+            
+            // تحديث إحصائيات درجات الحزام
+            const beltStats = {};
+            members.forEach(member => {
+                if (beltStats[member.beltLevel]) {
+                    beltStats[member.beltLevel]++;
+                } else {
+                    beltStats[member.beltLevel] = 1;
+                }
+            });
+            
+            const beltLevelStats = document.getElementById('beltLevelStats');
+            let beltStatsHTML = '';
+            for (const belt in beltStats) {
+                beltStatsHTML += `
+                    <div style="margin-bottom: 10px;">
+                        <strong>${belt}:</strong> ${beltStats[belt]} عضو
+                    </div>
+                `;
+            }
+            beltLevelStats.innerHTML = beltStatsHTML;
+            
+            // تحديث تنبيهات الاشتراكات
+            updateSubscriptionAlerts();
+        }
+
+        // دالة لتحديث تنبيهات الاشتراكات
+        function updateSubscriptionAlerts() {
+            const today = new Date();
+            let expiredCount = 0;
+            let expiringCount = 0;
+            let pendingPaymentsCount = 0;
+            
+            members.forEach(member => {
+                const joinDate = new Date(member.joinDate);
+                const endDate = new Date(joinDate);
+                endDate.setMonth(endDate.getMonth() + member.subscriptionMonths);
+                
+                const daysUntilExpiry = Math.ceil((endDate - today) / (1000 * 60 * 60 * 24));
+                
+                if (daysUntilExpiry < 0) {
+                    expiredCount++;
+                } else if (daysUntilExpiry <= 7) {
+                    expiringCount++;
+                }
+                
+                // حساب المدفوعات المستحقة
+                const totalDue = member.monthlyFee * member.subscriptionMonths;
+                const totalPaid = member.payments ? member.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
+                if (totalPaid < totalDue) {
+                    pendingPaymentsCount++;
+                }
+            });
+            
+            const alertsContent = document.getElementById('alertsContent');
+            let alertsHTML = '';
+            
+            if (expiredCount > 0) {
+                alertsHTML += `<span style="margin-left: 15px;"><i class="fas fa-exclamation-circle"></i> ${expiredCount} اشتراك منتهي</span>`;
+            }
+            
+            if (expiringCount > 0) {
+                alertsHTML += `<span style="margin-left: 15px;"><i class="fas fa-clock"></i> ${expiringCount} اشتراك ينتهي خلال أسبوع</span>`;
+            }
+            
+            if (pendingPaymentsCount > 0) {
+                alertsHTML += `<span style="margin-left: 15px;"><i class="fas fa-money-bill-wave"></i> ${pendingPaymentsCount} عضو لديه مدفوعات متأخرة</span>`;
+            }
+            
+            if (alertsHTML === '') {
+                alertsHTML = '<i class="fas fa-check-circle"></i> لا توجد تنبيهات حالياً';
+                document.getElementById('subscriptionAlerts').className = 'alert-notification success';
+            } else {
+                document.getElementById('subscriptionAlerts').className = 'alert-notification warning';
+            }
+            
+            alertsContent.innerHTML = alertsHTML;
+        }
+
+        // دالة لتحميل المصروفات
+        function loadExpenses() {
+            const expensesList = document.getElementById('expensesList');
+            expensesList.innerHTML = '';
+            
+            let categoryTotals = {
+                rent: 0,
+                bills: 0,
+                equipment: 0,
+                salaries: 0,
+                marketing: 0,
+                other: 0
+            };
+            
+            let totalExpenses = 0;
+            
+            expenses.forEach(expense => {
+                totalExpenses += expense.amount;
+                
+                if (categoryTotals.hasOwnProperty(expense.category)) {
+                    categoryTotals[expense.category] += expense.amount;
+                } else {
+                    categoryTotals.other += expense.amount;
+                }
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${expense.amount.toFixed(2)} د.أ</strong></td>
+                    <td>${expense.date}</td>
+                    <td>${getCategoryName(expense.category)}</td>
+                    <td>${expense.description}</td>
+                    <td class="no-print">
+                        <button class="btn btn-danger" onclick="deleteExpense(${expense.id})" title="حذف">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                expensesList.appendChild(row);
+            });
+            
+            // تحديث ملخص المصروفات حسب التصنيف
+            const expensesSummary = document.getElementById('expensesSummary');
+            let summaryHTML = '';
+            
+            for (const category in categoryTotals) {
+                if (categoryTotals[category] > 0) {
+                    const percentage = totalExpenses > 0 ? ((categoryTotals[category] / totalExpenses) * 100).toFixed(1) : 0;
+                    summaryHTML += `
+                        <tr>
+                            <td>${getCategoryName(category)}</td>
+                            <td><strong>${categoryTotals[category].toFixed(2)} د.أ</strong></td>
+                            <td>${percentage}%</td>
+                        </tr>
+                    `;
+                }
+            }
+            
+            expensesSummary.innerHTML = summaryHTML;
+        }
+
+        // دالة للحصول على اسم التصنيف
+        function getCategoryName(category) {
+            switch(category) {
+                case 'rent': return 'إيجار';
+                case 'bills': return 'فواتير';
+                case 'equipment': return 'معدات وصيانة';
+                case 'salaries': return 'رواتب';
+                case 'marketing': return 'تسويق وإعلان';
+                case 'other': return 'أمور أخرى';
+                default: return 'غير محدد';
+            }
+        }
+
+        // دالة لحذف مصروف
+        function deleteExpense(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المصروف؟')) {
+                expenses = expenses.filter(expense => expense.id !== id);
+                if (DataManager.saveExpenses(expenses)) {
+                    loadExpenses();
+                    loadMembers(); // لإعادة حساب الإحصائيات
+                    DataManager.showNotification('تم حذف المصروف بنجاح', 'success');
+                } else {
+                    DataManager.showNotification('حدث خطأ أثناء حذف المصروف', 'error');
+                }
+            }
+        }
+
+        // دالة لحذف عضو
+        function deleteMember(id) {
+            if (confirm('هل أنت متأكد من حذف هذا العضو؟')) {
+                members = members.filter(member => member.id !== id);
+                if (DataManager.saveMembers(members)) {
+                    loadMembers();
+                    DataManager.showNotification('تم حذف العضو بنجاح', 'success');
+                } else {
+                    DataManager.showNotification('حدث خطأ أثناء حذف العضو', 'error');
+                }
+            }
+        }
+
+        // دالة للبحث عن الأعضاء
+        function searchMembers() {
+            const searchTerm = document.getElementById('memberSearch').value.toLowerCase();
+            const filteredMembers = members.filter(member => 
+                member.name.toLowerCase().includes(searchTerm) ||
+                (member.phone && member.phone.includes(searchTerm)) ||
+                member.status.includes(searchTerm) ||
+                member.beltLevel.includes(searchTerm) ||
+                member.memberType.includes(searchTerm)
+            );
+            
+            const membersList = document.getElementById('membersList');
+            membersList.innerHTML = '';
+            
+            filteredMembers.forEach((member, index) => {
+                // حساب تاريخ انتهاء الاشتراك
+                const joinDate = new Date(member.joinDate);
+                const endDate = new Date(joinDate);
+                endDate.setMonth(endDate.getMonth() + member.subscriptionMonths);
+                const endDateStr = endDate.toISOString().split('T')[0];
+                
+                // حساب إجمالي المدفوعات
+                const totalPaid = member.payments ? member.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
+                
+                // حساب المبلغ المستحق
+                const totalDue = member.monthlyFee * member.subscriptionMonths;
+                const remainingAmount = totalDue - totalPaid;
+                
+                // حساب حالة الدفع
+                const paymentStatus = remainingAmount <= 0 ? "paid" : "pending";
+                
+                // حساب حالة الاشتراك
+                const today = new Date();
+                const daysUntilExpiry = Math.ceil((endDate - today) / (1000 * 60 * 60 * 24));
+                let subscriptionStatus = "active";
+                let rowClass = "";
+                
+                if (daysUntilExpiry < 0) {
+                    subscriptionStatus = "expired";
+                    rowClass = "membership-expired";
+                } else if (daysUntilExpiry <= 7) {
+                    subscriptionStatus = "expiring";
+                    rowClass = "membership-expiring";
+                }
+                
+                const row = document.createElement('tr');
+                if (rowClass) row.className = rowClass;
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${member.name}</strong></td>
+                    <td>
+                        ${member.memberType === "private" ? 
+                          '<span class="membership-type membership-private"><i class="fas fa-user"></i> خاص</span>' : 
+                          '<span class="membership-type membership-group"><i class="fas fa-users"></i> جماعي</span>'}
+                    </td>
+                    <td>${member.joinDate}</td>
+                    <td>${endDateStr}</td>
+                    <td>
+                        ${subscriptionStatus === "expired" ? 
+                          '<span class="status-badge status-inactive"><i class="fas fa-times-circle"></i> منتهي</span>' : 
+                          subscriptionStatus === "expiring" ?
+                          `<span class="status-badge status-inactive"><i class="fas fa-clock"></i> ${daysUntilExpiry} يوم</span>` :
+                          '<span class="status-badge status-active"><i class="fas fa-check-circle"></i> نشط</span>'}
+                    </td>
+                    <td><strong>${totalPaid.toFixed(2)} د.أ</strong></td>
+                    <td>
+                        ${paymentStatus === "paid" ? 
+                          '<span class="payment-status payment-paid"><i class="fas fa-check"></i> مسدد</span>' : 
+                          `<span class="payment-status payment-pending"><i class="fas fa-exclamation-triangle"></i> ${remainingAmount.toFixed(2)} د.أ</span>`}
+                    </td>
+                    <td>${member.days ? member.days.join('، ') : ''}</td>
+                    <td><span class="belt-badge">${member.beltLevel}</span></td>
+                    <td>
+                        ${member.status === "active" ? 
+                          '<span class="status-badge status-active"><i class="fas fa-running"></i> فعال</span>' : 
+                          member.status === "inactive" ? 
+                          '<span class="status-badge status-inactive"><i class="fas fa-user-slash"></i> غير فعال</span>' : 
+                          '<span class="status-badge status-frozen"><i class="fas fa-snowflake"></i> مجمد</span>'}
+                    </td>
+                    <td class="no-print">
+                        <div class="action-buttons">
+                            <button class="btn btn-info" onclick="editMember(${member.id})" title="تعديل">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-info" onclick="printMember(${member.id})" title="طباعة">
+                                <i class="fas fa-print"></i>
+                            </button>
+                            <button class="btn btn-warning" onclick="showPaymentModal(${member.id})" title="تسديد">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteMember(${member.id})" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                membersList.appendChild(row);
+            });
+        }
+
+        // دالة لعرض نموذج إضافة عضو جديد
+        function showAddMemberForm() {
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-user-plus"></i> إضافة عضو جديد';
+            document.getElementById('saveButtonText').textContent = 'إضافة العضو';
+            document.getElementById('editMemberId').value = '';
+            document.getElementById('memberForm').reset();
+            
+            // تعيين القيم الافتراضية
+            document.getElementById('memberJoinDate').valueAsDate = new Date();
+            document.getElementById('memberMonthlyFee').value = settings.defaultPrivatePrice || 50;
+            
+            // تفريغ أيام الحضور
+            document.querySelectorAll('#memberForm input[type="checkbox"]').forEach(cb => cb.checked = false);
+            
+            document.getElementById('memberModal').style.display = 'flex';
+        }
+
+        // دالة لعرض نموذج تعديل عضو
+        function editMember(memberId) {
+            const member = members.find(m => m.id === memberId);
+            if (!member) return;
+            
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> تعديل بيانات العضو';
+            document.getElementById('saveButtonText').textContent = 'حفظ التعديلات';
+            document.getElementById('editMemberId').value = memberId;
+            
+            // تعبئة النموذج ببيانات العضو
+            document.getElementById('memberName').value = member.name;
+            document.getElementById('memberPhone').value = member.phone || '';
+            document.getElementById('memberJoinDate').value = member.joinDate;
+            document.getElementById('memberSubscriptionMonths').value = member.subscriptionMonths;
+            document.getElementById('memberType').value = member.memberType || 'private';
+            document.getElementById('memberMonthlyFee').value = member.monthlyFee;
+            document.getElementById('memberBelt').value = member.beltLevel;
+            document.getElementById('memberStatus').value = member.status;
+            document.getElementById('memberNotes').value = member.notes || '';
+            
+            // تعيين أيام الحضور
+            document.querySelectorAll('#memberForm input[type="checkbox"]').forEach(cb => {
+                cb.checked = member.days && member.days.includes(cb.value);
+            });
+            
+            document.getElementById('memberModal').style.display = 'flex';
+        }
+
+        // دالة لإغلاق أي نموذج
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // دالة لعرض نموذج دفع اشتراك
+        function showPaymentModal(memberId) {
+            const member = members.find(m => m.id === memberId);
+            if (!member) return;
+            
+            // حساب المبلغ المستحق
+            const totalDue = member.monthlyFee * member.subscriptionMonths;
+            const totalPaid = member.payments ? member.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
+            const dueAmount = totalDue - totalPaid;
+            
+            document.getElementById('paymentMemberName').value = member.name;
+            document.getElementById('paymentDueAmount').value = dueAmount.toFixed(2);
+            document.getElementById('paymentAmount').value = dueAmount.toFixed(2);
+            document.getElementById('paymentDate').valueAsDate = new Date();
+            document.getElementById('paymentMemberId').value = memberId;
+            
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        // دالة لطباعة بيانات عضو
+        function printMember(memberId) {
+            const member = members.find(m => m.id === memberId);
+            if (!member) return;
+            
+            // حساب تاريخ انتهاء الاشتراك
+            const joinDate = new Date(member.joinDate);
+            const endDate = new Date(joinDate);
+            endDate.setMonth(endDate.getMonth() + member.subscriptionMonths);
+            const endDateStr = endDate.toISOString().split('T')[0];
+            
+            // حساب إجمالي المدفوعات
+            const totalPaid = member.payments ? member.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
+            
+            // حساب المبلغ المستحق
+            const totalDue = member.monthlyFee * member.subscriptionMonths;
+            const remainingAmount = totalDue - totalPaid;
+            
+            // حساب حالة العضوية
+            const today = new Date();
+            const daysUntilExpiry = Math.ceil((endDate - today) / (1000 * 60 * 60 * 24));
+            let membershipStatus = "نشط";
+            if (daysUntilExpiry < 0) {
+                membershipStatus = "منتهي";
+            } else if (daysUntilExpiry <= 7) {
+                membershipStatus = `ينتهي خلال ${daysUntilExpiry} يوم`;
+            }
+            
+            // حالة الدفع
+            const paymentStatus = remainingAmount <= 0 ? "تم التسديد بالكامل" : `متبقي: ${remainingAmount.toFixed(2)} د.أ`;
+            
+            // حالة الطالب
+            let studentStatus = "منتسب فعال";
+            if (member.status === "inactive") studentStatus = "منتسب غير فعال";
+            else if (member.status === "frozen") studentStatus = "مجمد";
+            
+            // نوع العضوية
+            const membershipType = member.memberType === "private" ? "خاص" : "جماعي";
+            
+            // جلب الشعار والختم
+            const logoData = DataManager.getLogo();
+            const stampData = DataManager.getStamp();
+            
+            const printContent = document.getElementById('printMemberContent');
+            printContent.innerHTML = `
+                <div class="print-only" style="padding: 30px; font-family: 'Cairo', Arial, sans-serif; direction: rtl;">
+                    <div style="text-align: center; margin-bottom: 30px; border-bottom: 3px solid #2b6cb0; padding-bottom: 20px;">
+                        ${logoData ? `<img src="${logoData}" style="max-width: 150px; margin-bottom: 15px;">` : ''}
+                        <h1 style="color: #1a365d; margin-bottom: 10px;">${settings.academyName || 'مركز مدينة الأبطال'}</h1>
+                        <h3 style="color: #2d3748; margin-bottom: 15px;">بطاقة العضو</h3>
+                        <div style="display: flex; justify-content: center; gap: 30px; font-size: 14px; color: #718096;">
+                            <div>${settings.academyPhone || '0790000000'}</div>
+                            <div>${settings.academyAddress || 'عمان - الأردن'}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 40px;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 16px; margin-bottom: 20px;">
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0; width: 40%;"><strong>اسم العضو:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${member.name}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>رقم الهاتف:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${member.phone || 'غير محدد'}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>نوع العضوية:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${membershipType}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>تاريخ الاشتراك:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${member.joinDate}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>تاريخ انتهاء الاشتراك:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${endDateStr}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>حالة الاشتراك:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${membershipStatus}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>القسط الشهري:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${member.monthlyFee.toFixed(2)} دينار أردني</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>المبلغ المدفوع:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${totalPaid.toFixed(2)} دينار أردني</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>حالة الدفع:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${paymentStatus}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>أيام الحضور:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${member.days ? member.days.join('، ') : ''}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>درجة الحزام:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${member.beltLevel}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>فاعلية الطالب:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${studentStatus}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>تاريخ الفحص الأخير:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${member.lastExamDate || 'غير محدد'}</td>
+                            </tr>
+                            ${member.notes ? `
+                            <tr>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;"><strong>ملاحظات:</strong></td>
+                                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${member.notes}</td>
+                            </tr>
+                            ` : ''}
+                        </table>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                        <div style="text-align: center;">
+                            <div style="margin-bottom: 10px;">توقيع المسؤول</div>
+                            <div style="height: 50px; border-bottom: 1px solid #2d3748; width: 200px;"></div>
+                        </div>
+                        
+                        ${stampData ? `
+                        <div style="text-align: center;">
+                            <img src="${stampData}" style="max-width: 120px; opacity: 0.7;">
+                            <div style="margin-top: 5px;">ختم المركز</div>
+                        </div>
+                        ` : ''}
+                        
+                        <div style="text-align: center; font-size: 14px; color: #718096;">
+                            <p>تم الطباعة بتاريخ: ${new Date().toLocaleDateString('ar-EG')}</p>
+                            <p>${settings.academyName || 'مركز مدينة الأبطال'} &copy; ${new Date().getFullYear()}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('printMemberModal').style.display = 'flex';
+        }
+
+        // دالة لطباعة جميع الأعضاء
+        function printAllMembers() {
+            const printContent = document.getElementById('printMemberContent');
+            let membersHTML = '';
+            
+            members.forEach((member, index) => {
+                // حساب تاريخ انتهاء الاشتراك
+                const joinDate = new Date(member.joinDate);
+                const endDate = new Date(joinDate);
+                endDate.setMonth(endDate.getMonth() + member.subscriptionMonths);
+                const endDateStr = endDate.toISOString().split('T')[0];
+                
+                // حساب إجمالي المدفوعات
+                const totalPaid = member.payments ? member.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
+                
+                // حساب المبلغ المستحق
+                const totalDue = member.monthlyFee * member.subscriptionMonths;
+                const remainingAmount = totalDue - totalPaid;
+                
+                // حالة الدفع
+                const paymentStatus = remainingAmount <= 0 ? "تم التسديد" : `متأخر: ${remainingAmount.toFixed(2)} د.أ`;
+                
+                membersHTML += `
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${index + 1}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${member.name}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${member.memberType === "private" ? "خاص" : "جماعي"}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${member.joinDate}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${endDateStr}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${totalPaid.toFixed(2)} د.أ</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${paymentStatus}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${member.days ? member.days.join('، ') : ''}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${member.beltLevel}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            ${member.status === "active" ? "منتسب فعال" : 
+                              member.status === "inactive" ? "منتسب غير فعال" : "مجمد"}
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            // جلب الشعار
+            const logoData = DataManager.getLogo();
+            
+            printContent.innerHTML = `
+                <div class="print-only" style="padding: 20px; font-family: 'Cairo', Arial, sans-serif;">
+                    <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid #2b6cb0; padding-bottom: 15px;">
+                        ${logoData ? `<img src="${logoData}" style="max-width: 120px; margin-bottom: 10px;">` : ''}
+                        <h1 style="color: #1a365d; margin-bottom: 10px;">${settings.academyName || 'مركز مدينة الأبطال'}</h1>
+                        <h3 style="color: #2d3748; margin-bottom: 10px;">قائمة الأعضاء</h3>
+                        <hr style="border-top: 1px solid #e2e8f0; margin: 10px 0;">
+                        <p style="color: #718096;">تاريخ الطباعة: ${new Date().toLocaleDateString('ar-EG')}</p>
+                    </div>
+                    
+                    <table style="width: 100%; border-collapse: collapse; font-size: 12pt; margin-top: 20px; border: 1px solid #ddd;">
+                        <thead>
+                            <tr style="background-color: #f8f9fa;">
+                                <th style="padding: 10px; border: 1px solid #ddd;">#</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">الاسم</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">النوع</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">تاريخ الاشتراك</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">تاريخ الانتهاء</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">المبلغ المدفوع</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">حالة الدفع</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">أيام الحضور</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">درجة الحزام</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">فاعلية الطالب</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${membersHTML}
+                        </tbody>
+                    </table>
+                    
+                    <div style="text-align: center; margin-top: 30px; font-size: 14px; color: #718096;">
+                        <p>إجمالي الأعضاء: ${members.length}</p>
+                        <p>${settings.academyName || 'مركز مدينة الأبطال'} &copy; ${new Date().getFullYear()}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('printMemberModal').style.display = 'flex';
+        }
+
+        // دالة لطباعة المصروفات
+        function printExpenses() {
+            const printContent = document.getElementById('printMemberContent');
+            let expensesHTML = '';
+            
+            let totalAmount = 0;
+            
+            expenses.forEach((expense, index) => {
+                totalAmount += expense.amount;
+                
+                expensesHTML += `
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${index + 1}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${expense.amount.toFixed(2)} د.أ</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${expense.date}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${getCategoryName(expense.category)}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${expense.description}</td>
+                    </tr>
+                `;
+            });
+            
+            // جلب الشعار
+            const logoData = DataManager.getLogo();
+            
+            printContent.innerHTML = `
+                <div class="print-only" style="padding: 20px; font-family: 'Cairo', Arial, sans-serif;">
+                    <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid #2b6cb0; padding-bottom: 15px;">
+                        ${logoData ? `<img src="${logoData}" style="max-width: 120px; margin-bottom: 10px;">` : ''}
+                        <h1 style="color: #1a365d; margin-bottom: 10px;">${settings.academyName || 'مركز مدينة الأبطال'}</h1>
+                        <h3 style="color: #2d3748; margin-bottom: 10px;">سجل المصروفات</h3>
+                        <hr style="border-top: 1px solid #e2e8f0; margin: 10px 0;">
+                        <p style="color: #718096;">تاريخ الطباعة: ${new Date().toLocaleDateString('ar-EG')}</p>
+                    </div>
+                    
+                    <table style="width: 100%; border-collapse: collapse; font-size: 12pt; margin-top: 20px; border: 1px solid #ddd;">
+                        <thead>
+                            <tr style="background-color: #f8f9fa;">
+                                <th style="padding: 10px; border: 1px solid #ddd;">#</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">المبلغ</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">التاريخ</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">نوع المصروف</th>
+                                <th style="padding: 10px; border: 1px solid #ddd;">الوصف</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${expensesHTML}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5" style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; background-color: #f8f9fa;">
+                                    الإجمالي: ${totalAmount.toFixed(2)} دينار أردني
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    
+                    <div style="text-align: center; margin-top: 30px; font-size: 14px; color: #718096;">
+                        <p>${settings.academyName || 'مركز مدينة الأبطال'} &copy; ${new Date().getFullYear()}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('printMemberModal').style.display = 'flex';
+        }
+
+        // دالة لتصدير البيانات إلى إكسل
+        function exportToExcel() {
+            // إنشاء CSV
+            let csv = 'الاسم,نوع العضوية,رقم الهاتف,تاريخ الاشتراك,مدة الاشتراك,القسط الشهري,المبلغ المدفوع,حالة الدفع,أيام الحضور,درجة الحزام,فاعلية الطالب,ملاحظات\n';
+            
+            members.forEach(member => {
+                const totalPaid = member.payments ? member.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
+                const totalDue = member.memberType === "private" ? (settings.defaultPrivatePrice || 50) * member.subscriptionMonths : (settings.defaultGroupPrice || 35) * member.subscriptionMonths;
+                const paymentStatus = totalPaid >= totalDue ? "مسدد" : "متأخر";
+                
+                csv += `"${member.name}","${member.memberType === "private" ? "خاص" : "جماعي"}","${member.phone || ''}","${member.joinDate}","${member.subscriptionMonths}","${member.monthlyFee}","${totalPaid}","${paymentStatus}","${member.days ? member.days.join('، ') : ''}","${member.beltLevel}","${member.status === "active" ? "فعال" : member.status === "inactive" ? "غير فعال" : "مجمد"}","${member.notes || ''}"\n`;
+            });
+            
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', `أعضاء_مركز_مدينة_الأبطال_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            DataManager.showNotification('تم تصدير البيانات بنجاح', 'success');
+        }
+
+        // دالة لتحميل الإعدادات
+        function loadSettings() {
+            const logoData = DataManager.getLogo();
+            const stampData = DataManager.getStamp();
+            
+            // عرض الشعار في الهيدر
+            if (logoData) {
+                const logoPreview = document.getElementById('logoPreview');
+                logoPreview.src = logoData;
+                logoPreview.style.display = 'block';
+                document.querySelector('.logo-fallback').style.display = 'none';
+                
+                const logoPreview2 = document.getElementById('logoPreview2');
+                logoPreview2.src = logoData;
+                logoPreview2.style.display = 'block';
+            }
+            
+            // عرض الختم في الإعدادات
+            if (stampData) {
+                const stampPreview = document.getElementById('stampPreview');
+                if (stampPreview) {
+                    stampPreview.src = stampData;
+                    stampPreview.style.display = 'block';
+                }
+                
+                const stampPreview2 = document.getElementById('stampPreview2');
+                stampPreview2.src = stampData;
+                stampPreview2.style.display = 'block';
+            }
+            
+            // تحميل الأسعار الافتراضية
+            document.getElementById('defaultPrivatePrice').value = settings.defaultPrivatePrice || 50;
+            document.getElementById('defaultGroupPrice').value = settings.defaultGroupPrice || 35;
+        }
+
+        // دالة لرفع الشعار
+        function uploadLogo(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                
+                reader.onload = (event) => {
+                    const logoData = event.target.result;
+                    
+                    if (DataManager.saveLogo(logoData)) {
+                        // تحديث العرض
+                        const logoPreview = document.getElementById('logoPreview');
+                        logoPreview.src = logoData;
+                        logoPreview.style.display = 'block';
+                        document.querySelector('.logo-fallback').style.display = 'none';
+                        
+                        const logoPreview2 = document.getElementById('logoPreview2');
+                        logoPreview2.src = logoData;
+                        logoPreview2.style.display = 'block';
+                        
+                        DataManager.showNotification('تم رفع الشعار بنجاح', 'success');
+                        resolve(true);
+                    } else {
+                        DataManager.showNotification('خطأ في حفظ الشعار', 'error');
+                        reject('Save error');
+                    }
+                };
+                
+                reader.onerror = () => {
+                    DataManager.showNotification('خطأ في قراءة الصورة', 'error');
+                    reject('Read error');
+                };
+                
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // دالة لرفع الختم
+        function uploadStamp(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                
+                reader.onload = (event) => {
+                    const stampData = event.target.result;
+                    
+                    if (DataManager.saveStamp(stampData)) {
+                        // تحديث العرض
+                        const stampPreview = document.getElementById('stampPreview');
+                        if (stampPreview) {
+                            stampPreview.src = stampData;
+                            stampPreview.style.display = 'block';
+                        }
+                        
+                        const stampPreview2 = document.getElementById('stampPreview2');
+                        stampPreview2.src = stampData;
+                        stampPreview2.style.display = 'block';
+                        
+                        DataManager.showNotification('تم رفع الختم بنجاح', 'success');
+                        resolve(true);
+                    } else {
+                        DataManager.showNotification('خطأ في حفظ الختم', 'error');
+                        reject('Save error');
+                    }
+                };
+                
+                reader.onerror = () => {
+                    DataManager.showNotification('خطأ في قراءة الصورة', 'error');
+                    reject('Read error');
+                };
+                
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // دالة لإنشاء نسخة احتياطية
+        function backupData() {
+            DataManager.backupData();
+        }
+
+        // دالة لاستعادة البيانات
+        function restoreData(input) {
+            if (input.files && input.files[0]) {
+                if (confirm('هل أنت متأكد من استعادة البيانات؟ سيتم استبدال جميع البيانات الحالية.')) {
+                    DataManager.restoreData(input.files[0]);
+                }
+            }
+        }
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل البيانات الأولية
+            loadMembers();
+            loadExpenses();
+            loadSettings();
+            
+            // إضافة مستمعي الأحداث للتبويبات الرئيسية
+            document.querySelectorAll('nav a').forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // إزالة النشاط من جميع التبويبات
+                    document.querySelectorAll('nav a').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.content .tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // إضافة النشاط للتبويب المحدد
+                    this.classList.add('active');
+                    document.getElementById(this.dataset.tab).classList.add('active');
+                });
+            });
+            
+            // إضافة مستمعي الأحداث للتبويبات الفرعية
+            document.querySelectorAll('.sidebar .tab-btn').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // إزالة النشاط من جميع التبويبات
+                    document.querySelectorAll('.sidebar .tab-btn').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.sidebar .tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // إضافة النشاط للتبويب المحدد
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // إضافة مستمعي الأحداث لتبويبات الاشتراكات
+            document.querySelectorAll('[data-subtab]').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const subtabId = this.dataset.subtab;
+                    
+                    // إزالة النشاط من جميع التبويبات
+                    document.querySelectorAll('[data-subtab]').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('#subscriptions .tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // إضافة النشاط للتبويب المحدد
+                    this.classList.add('active');
+                    document.getElementById(subtabId).classList.add('active');
+                });
+            });
+            
+            // إضافة مستمع حدث للبحث عن الأعضاء
+            document.getElementById('memberSearch').addEventListener('input', searchMembers);
+            
+            // إضافة مستمع حدث للبحث السريع في الشريط الجانبي
+            document.getElementById('searchInput').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const filteredMembers = members.filter(member => 
+                    member.name.toLowerCase().includes(searchTerm) ||
+                    (member.phone && member.phone.includes(searchTerm))
+                );
+                
+                // تحديث الإحصائيات السريعة
+                if (filteredMembers.length > 0) {
+                    document.getElementById('totalMembers').textContent = filteredMembers.length;
+                    
+                    const totalIncome = filteredMembers.reduce((sum, member) => {
+                        return sum + (member.payments ? member.payments.reduce((paymentSum, payment) => paymentSum + payment.amount, 0) : 0);
+                    }, 0);
+                    document.getElementById('totalIncome').textContent = totalIncome.toFixed(2);
+                }
+            });
+            
+            // إضافة مستمع حدث لنموذج العضو
+            document.getElementById('memberForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const memberId = document.getElementById('editMemberId').value;
+                const name = document.getElementById('memberName').value;
+                const phone = document.getElementById('memberPhone').value;
+                const joinDate = document.getElementById('memberJoinDate').value;
+                const subscriptionMonths = parseInt(document.getElementById('memberSubscriptionMonths').value);
+                const memberType = document.getElementById('memberType').value;
+                const monthlyFee = parseFloat(document.getElementById('memberMonthlyFee').value);
+                const beltLevel = document.getElementById('memberBelt').value;
+                const status = document.getElementById('memberStatus').value;
+                const notes = document.getElementById('memberNotes').value;
+                
+                // جمع أيام الحضور
+                const days = [];
+                document.querySelectorAll('#memberForm input[type="checkbox"]:checked').forEach(checkbox => {
+                    days.push(checkbox.value);
+                });
+                
+                if (memberId) {
+                    // تعديل عضو موجود
+                    const memberIndex = members.findIndex(m => m.id == memberId);
+                    if (memberIndex !== -1) {
+                        members[memberIndex] = {
+                            ...members[memberIndex],
+                            name,
+                            phone,
+                            joinDate,
+                            subscriptionMonths,
+                            memberType,
+                            monthlyFee,
+                            days,
+                            beltLevel,
+                            status,
+                            notes
+                        };
+                        
+                        if (DataManager.saveMembers(members)) {
+                            loadMembers();
+                            closeModal('memberModal');
+                            DataManager.showNotification('تم تعديل بيانات العضو بنجاح', 'success');
+                        } else {
+                            DataManager.showNotification('خطأ في حفظ التعديلات', 'error');
+                        }
+                    }
+                } else {
+                    // إضافة عضو جديد
+                    const newMember = {
+                        id: DataManager.generateId(members),
+                        name: name,
+                        phone: phone,
+                        joinDate: joinDate,
+                        subscriptionMonths: subscriptionMonths,
+                        memberType: memberType,
+                        monthlyFee: monthlyFee,
+                        days: days,
+                        beltLevel: beltLevel,
+                        status: status,
+                        payments: [
+                            {
+                                date: joinDate,
+                                amount: monthlyFee,
+                                method: "cash",
+                                notes: "الدفعة الأولى"
+                            }
+                        ],
+                        notes: notes,
+                        lastExamDate: joinDate
+                    };
+                    
+                    // إضافة العضو إلى القائمة
+                    members.push(newMember);
+                    
+                    // حفظ البيانات
+                    if (DataManager.saveMembers(members)) {
+                        // إعادة تحميل الأعضاء
+                        loadMembers();
+                        
+                        // إغلاق النموذج
+                        closeModal('memberModal');
+                        
+                        DataManager.showNotification('تم إضافة العضو بنجاح', 'success');
+                    } else {
+                        DataManager.showNotification('حدث خطأ أثناء حفظ بيانات العضو', 'error');
+                    }
+                }
+            });
+            
+            // تغيير السعر حسب نوع العضوية
+            document.getElementById('memberType').addEventListener('change', function() {
+                const monthlyFeeInput = document.getElementById('memberMonthlyFee');
+                if (this.value === 'private') {
+                    monthlyFeeInput.value = settings.defaultPrivatePrice || 50;
+                } else {
+                    monthlyFeeInput.value = settings.defaultGroupPrice || 35;
+                }
+            });
+            
+            // إضافة مستمع حدث للنموذج لإضافة مصروف جديد
+            document.getElementById('addExpenseForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const amount = parseFloat(document.getElementById('expenseAmount').value);
+                const date = document.getElementById('expenseDate').value;
+                const category = document.getElementById('expenseCategory').value;
+                const description = document.getElementById('expenseDescription').value;
+                
+                // إنشاء مصروف جديد
+                const newExpense = {
+                    id: DataManager.generateId(expenses),
+                    amount: amount,
+                    date: date,
+                    category: category,
+                    description: description
+                };
+                
+                // إضافة المصروف إلى القائمة
+                expenses.push(newExpense);
+                
+                // حفظ البيانات
+                if (DataManager.saveExpenses(expenses)) {
+                    // إعادة تحميل المصروفات
+                    loadExpenses();
+                    loadMembers(); // لإعادة حساب الإحصائيات
+                    
+                    // إعادة تعيين النموذج
+                    this.reset();
+                    document.getElementById('expenseDate').valueAsDate = new Date();
+                    
+                    DataManager.showNotification('تم إضافة المصروف بنجاح', 'success');
+                } else {
+                    DataManager.showNotification('حدث خطأ أثناء حفظ بيانات المصروف', 'error');
+                }
+            });
+            
+            // إضافة مستمع حدث لنموذج الدفع
+            document.getElementById('paymentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const memberId = parseInt(document.getElementById('paymentMemberId').value);
+                const amount = parseFloat(document.getElementById('paymentAmount').value);
+                const date = document.getElementById('paymentDate').value;
+                const method = document.getElementById('paymentMethod').value;
+                const notes = document.getElementById('paymentNotes').value;
+                
+                // البحث عن العضو
+                const memberIndex = members.findIndex(m => m.id === memberId);
+                if (memberIndex === -1) {
+                    DataManager.showNotification('العضو غير موجود', 'error');
+                    return;
+                }
+                
+                // إضافة الدفعة
+                if (!members[memberIndex].payments) {
+                    members[memberIndex].payments = [];
+                }
+                
+                members[memberIndex].payments.push({
+                    date: date,
+                    amount: amount,
+                    method: method,
+                    notes: notes
+                });
+                
+                // حفظ البيانات
+                if (DataManager.saveMembers(members)) {
+                    // إعادة تحميل الأعضاء
+                    loadMembers();
+                    
+                    // إغلاق النموذج
+                    closeModal('paymentModal');
+                    
+                    DataManager.showNotification('تم تسديد الدفعة بنجاح', 'success');
+                } else {
+                    DataManager.showNotification('حدث خطأ أثناء حفظ بيانات الدفعة', 'error');
+                }
+            });
+            
+            // إضافة مستمع حدث لإعدادات الأسعار
+            document.getElementById('priceSettingsForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                settings.defaultPrivatePrice = parseFloat(document.getElementById('defaultPrivatePrice').value);
+                settings.defaultGroupPrice = parseFloat(document.getElementById('defaultGroupPrice').value);
+                
+                if (DataManager.saveSettings(settings)) {
+                    DataManager.showNotification('تم حفظ الأسعار بنجاح', 'success');
+                } else {
+                    DataManager.showNotification('خطأ في حفظ الأسعار', 'error');
+                }
+            });
+            
+            // رفع الشعار
+            document.getElementById('logoUploadBtn').addEventListener('click', function() {
+                document.getElementById('logoFileInput').click();
+            });
+            
+            document.getElementById('logoUploadArea').addEventListener('click', function() {
+                document.getElementById('logoFileInput').click();
+            });
+            
+            document.getElementById('logoFileInput').addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    uploadLogo(e.target.files[0]);
+                }
+            });
+            
+            // رفع الختم
+            document.getElementById('stampUploadArea').addEventListener('click', function() {
+                document.getElementById('stampFileInput').click();
+            });
+            
+            document.getElementById('stampFileInput').addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    uploadStamp(e.target.files[0]);
+                }
+            });
+            
+            // إضافة سحب وإفلات للصور
+            ['logoUploadArea', 'stampUploadArea'].forEach(id => {
+                const area = document.getElementById(id);
+                
+                area.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.style.borderColor = '#4299e1';
+                    this.style.background = '#edf2f7';
+                });
+                
+                area.addEventListener('dragleave', function(e) {
+                    e.preventDefault();
+                    this.style.borderColor = '#cbd5e0';
+                    this.style.background = '#f8fafc';
+                });
+                
+                area.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.style.borderColor = '#cbd5e0';
+                    this.style.background = '#f8fafc';
+                    
+                    if (e.dataTransfer.files.length) {
+                        const file = e.dataTransfer.files[0];
+                        if (file.type.startsWith('image/')) {
+                            if (id === 'logoUploadArea') {
+                                uploadLogo(file);
+                            } else {
+                                uploadStamp(file);
+                            }
+                        } else {
+                            DataManager.showNotification('الرجاء رفع ملف صورة فقط', 'error');
+                        }
+                    }
+                });
+            });
+            
+            // تعيين التاريخ الحالي كقيمة افتراضية لحقول التاريخ
+            document.getElementById('expenseDate').valueAsDate = new Date();
+            document.getElementById('memberJoinDate').valueAsDate = new Date();
+            document.getElementById('paymentDate').valueAsDate = new Date();
+            
+            // إضافة تأثيرات عند تحميل الصفحة
+            setTimeout(() => {
+                document.querySelectorAll('.stat-card').forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.1}s`;
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
